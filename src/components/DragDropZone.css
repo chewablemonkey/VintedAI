@@ -1,0 +1,66 @@
+.drag-drop-zone {
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.02);
+  animation: subtle-breathe 4s ease-in-out infinite;
+}
+
+@keyframes subtle-breathe {
+  0%, 100% { border-color: var(--border-subtle); box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+  50% { border-color: rgba(139, 92, 246, 0.2); box-shadow: 0 0 20px 0 rgba(139, 92, 246, 0.05); }
+}
+
+.drag-drop-zone:hover {
+  border-color: rgba(139, 92, 246, 0.5);
+  background: rgba(139, 92, 246, 0.05);
+  animation: none;
+}
+
+.drag-drop-zone.active {
+  border-color: var(--accent-primary);
+  background: rgba(139, 92, 246, 0.1);
+  transform: scale(1.02);
+  box-shadow: var(--shadow-glow);
+  animation: none;
+}
+
+.upload-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1.5rem;
+  color: var(--accent-primary);
+  transition: transform 0.3s ease;
+}
+
+.drag-drop-zone:hover .upload-icon {
+  transform: translateY(-8px);
+}
+
+.drag-drop-zone.active .upload-icon {
+  transform: translateY(-8px) scale(1.1);
+}
+
+.upload-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.upload-subtext {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.file-input {
+  display: none;
+}
